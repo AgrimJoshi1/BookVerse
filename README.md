@@ -25,13 +25,17 @@ npm run preview  # serve the production build
 
 **Contact form:** messages sent from the public Contact page land in Admin → Inbox (unread badge in the top bar).
 
+**Open Library (live REST API):** Admin → Add book has a **Find it on Open Library** search (title, author or ISBN) that fills the form from a match, and every book details page has a **From Open Library** section (description, first published, pages, subjects). Both call the public Open Library API with `fetch`, so they need internet; without it they show an error with **Try again**.
+
 ## Layout
 
 ```
 public/assets/        images and background video
 src/App.jsx           route table (pages are lazy-loaded, role areas are guarded)
-src/api/              the "backend": engine.js (rules), db.js (localStorage), index.js (promise-based API)
+src/api/              the "backend": engine.js (rules), db.js (localStorage), index.js (promise-based API),
+                      openLibrary.js (REST client for the public Open Library API, with fetch)
 src/context/          LibraryContext: React client of the API (hooks and actions)
+src/hooks/            useFetch (loading / success / empty / error for a request), useDebouncedValue
 src/layouts/          PublicLayout, and Student/Librarian/AdminLayout
 src/components/       navbars, footers, burger menu, PageStyles, RequireRole, admin/ widgets
 src/pages/<area>/     one component per page
@@ -51,3 +55,33 @@ There is no server. `src/api` plays that role:
 - **Roles are enforced in the API** (`requireRole`) and in the router (`RequireRole`). The role card chosen on the login page must match the account.
 - **The rules** (borrowing limits, fines, grace days, the reservation queue) live in `engine.js` as pure functions, shared by the API and by the UI previews. Dates use the real current date.
 - **Accounts:** students sign up and wait for approval; librarians and admins are created by an admin, who sets a temporary password.
+
+## Where the rubric topics live
+
+### React architecture, components, routing and state
+
+| Topic | Where |
+| --- | --- |
+| JSX, functional components | every file in `src/pages` and `src/components` |
+| Props and composition | `Field`, `PageHeader`, `Modal`/`FormDialog` (`children`), `RequireRole` wrapping each area's layout, layouts rendering pages through `<Outlet />` |
+| `useState` | everywhere; e.g. the form in `pages/admin/AddBook.jsx` |
+| `useEffect` | `context/LibraryContext.jsx` (first load, follow other tabs), `hooks/useFetch.js` (request + abort on cleanup), `hooks/useDebouncedValue.js`, `components/admin/Modal.jsx` |
+| `useRef` | captcha id in `Login`/`Register`/`Contact`, the dialog element in `Modal`, focus moved to Shelf in `AddBook`, the in-flight `AbortController` in `OpenLibraryLookup` |
+| `useMemo` | the context value in `LibraryContext`, filter + sort + category counts in `pages/student/BrowseBooks.jsx`, known ISBNs in `AddBook` |
+| `useCallback` | `run` in `LibraryContext`, `Captcha` reload, the request functions handed to `useFetch` (so it refetches only when the query or ISBN changes) |
+| Custom hooks | `useLibrary` / `useStudent`, `useFetch`, `useDebouncedValue`, `usePaging`, `useMobileMenu` |
+| Nested and dynamic routing | `App.jsx`: `/student/*`, `/librarian/*`, `/admin/*` nested under their layouts; dynamic `books/:id`, `students/:id`, `members/:id`, `books/:id/edit`; lazy-loaded pages with `Suspense`; 404 catch-all; search kept in the URL with `useSearchParams` |
+| Global vs local state | global: Context API (`LibraryContext`); local: `useState` in each page; URL: search query |
+| Controlled forms with validation | `Register` (live password checklist), `AddBook` (per-field errors from `validateBook`), `Contact`, `Settings`, dialogs in `components/admin` |
+
+### REST API integration and asynchronous workflows
+
+| Topic | Where |
+| --- | --- |
+| REST calls with `fetch` | `src/api/openLibrary.js`: `GET /search.json`, `GET /works/{id}.json`; 10 s timeout, `response.ok` checks, readable error messages |
+| Loading, success, empty, error | `hooks/useFetch.js` returns the status; `components/admin/OpenLibraryLookup.jsx` (spinner, results, "Nothing matches", error + Try again) and `components/OpenLibraryInfo.jsx` (skeleton, details, "no record", error + Try again) |
+| Async workflows | debounced search (one request per pause, not per key); stale requests cancelled with `AbortController`; two dependent requests (find the work by ISBN, then load it) in `getBookDetails`; picking a result loads its description before filling the form; the in-house API is promise-based too (`src/api/index.js`, about 300 ms per call, async bcrypt) |
+| Dynamic data rendering | result list with covers, "Already in the catalog" marking, subject chips, "Read more" |
+
+**Demo:** log in as admin → Books → Add book → type `clean code` or an ISBN in *Find it on Open Library* → **Use this** → add a shelf → **Add book**. Then open that book's details page to see *From Open Library*. Switch DevTools → Network to *Offline* to show the error state and **Try again**.
+

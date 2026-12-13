@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import BookCover from '../../components/BookCover';
 import PageStyles from '../../components/PageStyles';
@@ -42,23 +42,40 @@ export default function BrowseBooks() {
   const query = params.get('q') ?? '';
   const needle = query.trim().toLowerCase();
 
-  const matchesSearch = books.filter(
-    (book) =>
-      !needle ||
-      [book.title, book.author, book.category].some((field) => field.toLowerCase().includes(needle)),
+  // Filtering and sorting the catalog is the heavy part of this page, so it
+  // reruns only when the books or a filter change, not on every render
+  // (turning a page, for example).
+  const matchesSearch = useMemo(
+    () =>
+      books.filter(
+        (book) =>
+          !needle ||
+          [book.title, book.author, book.category].some((field) => field.toLowerCase().includes(needle)),
+      ),
+    [books, needle],
   );
-  const results = matchesSearch
-    .filter((book) => category === 'All' || book.category === category)
-    .filter((book) => !onlyAvailable || book.available > 0)
-    .sort(SORTS[sortIndex].compare);
+  const results = useMemo(
+    () =>
+      matchesSearch
+        .filter((book) => category === 'All' || book.category === category)
+        .filter((book) => !onlyAvailable || book.available > 0)
+        .sort(SORTS[sortIndex].compare),
+    [matchesSearch, category, onlyAvailable, sortIndex],
+  );
+  // How many search matches fall in each category, for the category buttons.
+  const categoryCounts = useMemo(() => {
+    const counts = new Map([['All', matchesSearch.length]]);
+    matchesSearch.forEach((book) => counts.set(book.category, (counts.get(book.category) ?? 0) + 1));
+    return counts;
+  }, [matchesSearch]);
 
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const visible = results.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const borrowedIds = new Set(loans.map((loan) => loan.bookId));
-  const reservedIds = new Set(reservations.map((r) => r.bookId));
-  const countIn = (id) => matchesSearch.filter((book) => id === 'All' || book.category === id).length;
+  const borrowedIds = useMemo(() => new Set(loans.map((loan) => loan.bookId)), [loans]);
+  const reservedIds = useMemo(() => new Set(reservations.map((r) => r.bookId)), [reservations]);
+  const countIn = (id) => categoryCounts.get(id) ?? 0;
 
   function updateQuery(value) {
     setParams(value ? { q: value } : {}, { replace: true });

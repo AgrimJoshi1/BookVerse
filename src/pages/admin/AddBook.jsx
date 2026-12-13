@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Field from '../../components/admin/Field';
+import OpenLibraryLookup from '../../components/admin/OpenLibraryLookup';
 import PageHeader from '../../components/admin/PageHeader';
 import { today } from '../../api/engine';
 import { ApiError, copiesOut, plural, useLibrary } from '../../context/LibraryContext';
@@ -28,6 +29,11 @@ export default function AddBook() {
   );
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
+  const shelfRef = useRef(null);
+
+  // ISBNs already in the catalog (removed books too), so the Open Library
+  // results can mark them. Rebuilt only when the books change.
+  const knownIsbns = useMemo(() => new Set(state.books.map((b) => b.isbn.replace(/[\s-]/g, ''))), [state.books]);
 
   if (id && (!existing || existing.archived)) {
     return (
@@ -53,6 +59,24 @@ export default function AddBook() {
     error: errors[key],
   });
   const out = existing ? copiesOut(state, existing.id) : null;
+
+  // A match picked on Open Library fills what it knows; shelf and copies are
+  // ours to decide, so focus moves there next. The category is only guessed
+  // when none is chosen yet, from the book's subjects.
+  function fillFrom(match) {
+    const words = (name) => new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    const guess = categories.find((c) => match.subjects.some((subject) => words(c.id).test(subject)))?.id;
+    setFields((current) => ({
+      ...current,
+      title: match.title,
+      author: match.authors.slice(0, 2).join(', '),
+      isbn: match.isbn,
+      description: match.description || current.description,
+      category: current.category || guess || '',
+    }));
+    setErrors({});
+    shelfRef.current?.focus();
+  }
 
   async function submit(event) {
     event.preventDefault();
@@ -91,7 +115,10 @@ export default function AddBook() {
           </Link>
         </PageHeader>
 
+        {!existing && <OpenLibraryLookup knownIsbns={knownIsbns} onPick={fillFrom} />}
+
         <form className="ad-form" onSubmit={submit} noValidate>
+          {!existing && <h2 className="form-group-title">Book details</h2>}
           <div className="form-grid">
             <Field {...props('title', 'Title')} className="wide" />
             <Field {...props('author', 'Author')} />
@@ -104,7 +131,7 @@ export default function AddBook() {
               ))}
             </Field>
             <Field {...props('isbn', 'ISBN')} placeholder="978-0000000000" />
-            <Field {...props('shelf', 'Shelf')} placeholder="A-12" />
+            <Field {...props('shelf', 'Shelf')} placeholder="A-12" ref={shelfRef} />
             <Field
               {...props('copies', 'Copies owned')}
               type="number"

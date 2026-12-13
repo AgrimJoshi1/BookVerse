@@ -927,6 +927,111 @@ body {
   font-size: 13px;
 }
 
+/* -------------------------------------------------------- open library */
+/* "Find it on Open Library" on Add book: live search, results, fill. */
+.ol-lookup {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.ol-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ol-status {
+  min-height: 20px;
+  margin: 8px 0 12px;
+}
+
+.ol-muted {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ol-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--rule-strong);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  animation: ol-spin 0.8s linear infinite;
+}
+
+@keyframes ol-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ol-results {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.ol-result {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ol-result img,
+.ol-nocover {
+  width: 36px;
+  height: 54px;
+  border-radius: 2px;
+  background: var(--raise);
+  object-fit: cover;
+}
+
+.ol-nocover {
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+}
+
+.ol-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.ol-meta strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ol-meta span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ol-meta .mono {
+  color: var(--faint);
+}
+
+.ol-tag {
+  color: var(--good);
+  font-size: 12.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ol-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
 /* -------------------------------------------------------------- dialog */
 .ad-dialog {
   width: calc(100% - 32px);

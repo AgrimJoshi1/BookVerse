@@ -245,6 +245,99 @@
     color: #9e8d80;
 }
 
+/* "From Open Library": details fetched live by ISBN. */
+.ol-description {
+    max-width: 70ch;
+    margin: 0 0 20px;
+    color: rgba(242, 233, 223, 0.8);
+    white-space: pre-line;
+}
+
+.ol-more {
+    display: block;
+    margin: -12px 0 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d8b990;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.ol-more:hover {
+    text-decoration: underline;
+}
+
+.ol-facts {
+    max-width: 720px;
+}
+
+.ol-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 820px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+}
+
+.ol-subjects li {
+    padding: 5px 12px;
+    border: 1px solid rgba(214, 194, 170, 0.22);
+    border-radius: 999px;
+    color: #cdbcae;
+    font-size: 0.76rem;
+}
+
+.ol-error p {
+    margin: 0 0 14px;
+    color: #d29b78;
+}
+
+.ol-skeleton {
+    display: grid;
+    gap: 10px;
+    max-width: 70ch;
+}
+
+.ol-skeleton p {
+    margin: 0 0 4px;
+}
+
+.ol-skeleton span {
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(214, 194, 170, 0.08), rgba(214, 194, 170, 0.2), rgba(214, 194, 170, 0.08));
+    background-size: 200% 100%;
+    animation: ol-shimmer 1.3s ease-in-out infinite;
+}
+
+.ol-skeleton span:nth-of-type(2) {
+    width: 92%;
+}
+
+.ol-skeleton span:nth-of-type(3) {
+    width: 60%;
+}
+
+@keyframes ol-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ol-skeleton span {
+        animation: none;
+    }
+}
+
 @media (max-width: 720px) {
     .bd-page {
         padding-top: 110px;

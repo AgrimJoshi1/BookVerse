@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import BookCover from '../../components/BookCover';
+import OpenLibraryInfo from '../../components/OpenLibraryInfo';
 import PageStyles from '../../components/PageStyles';
 import {
   ApiError,
@@ -135,6 +136,8 @@ export default function BookDetail() {
               )}
             </div>
           </div>
+
+          <OpenLibraryInfo key={book.id} isbn={book.isbn} />
 
           <section className="bd-block" aria-labelledby="similar-heading">
             <h2 id="similar-heading">Similar books</h2>
