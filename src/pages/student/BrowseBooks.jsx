@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import BookCover from '../../components/BookCover';
+import { useSearchParams } from 'react-router-dom';
+import BookCard from '../../components/BookCard';
 import PageStyles from '../../components/PageStyles';
-import { pad, plural, useStudent } from '../../context/LibraryContext';
+import { plural, useStudent } from '../../context/LibraryContext';
 import css from '../../styles/browse-books.css?inline';
 
-const VISUALS = ['visual-one', 'visual-two', 'visual-three', 'visual-four', 'visual-five', 'visual-six'];
 const PAGE_SIZE = 6;
 
 const SORTS = [
@@ -13,12 +12,6 @@ const SORTS = [
   { label: 'Title A–Z', compare: (a, b) => a.title.localeCompare(b.title) },
   { label: 'Author A–Z', compare: (a, b) => a.author.localeCompare(b.author) },
 ];
-
-function availability(book) {
-  if (book.available === 0) return { className: 'unavailable', label: 'Unavailable' };
-  if (book.available === 1) return { className: 'limited', label: '1 copy left' };
-  return { className: 'available', label: 'Available' };
-}
 
 // 1 … 4 5 6 … 21 style page list.
 function pageList(current, total) {
@@ -188,58 +181,17 @@ export default function BrowseBooks() {
             </div>
             {/* BOOK GRID */}
             <div className="book-grid">
-              {visible.map((book) => {
-                const badge = availability(book);
-                const index = books.indexOf(book);
-                return (
-                  <article className="book-card" key={book.id}>
-                    <Link
-                      to={`/student/books/${book.id}`}
-                      className={`book-visual ${VISUALS[index % VISUALS.length]}`}
-                      aria-label={`Details for ${book.title}`}
-                    >
-                      <BookCover book={book} index={index} className="card-cover" />
-                      <span className={`availability ${badge.className}`}>{badge.label}</span>{' '}
-                      <span className="book-spine">{pad(index + 1)}</span>
-                    </Link>
-                    <div className="book-card-content">
-                      <span className="book-category">{book.category}</span>
-                      <h3>
-                        <Link to={`/student/books/${book.id}`}>{book.title}</Link>
-                      </h3>
-                      <p className="author">{book.author}</p>
-                      <div className="book-meta">
-                        <span>
-                          <i className="fa-regular fa-copy" /> {plural(book.available, 'copy', 'copies')}
-                        </span>{' '}
-                        <span>
-                          <i className="fa-solid fa-location-dot" /> {book.shelf}
-                        </span>
-                      </div>
-                      {borrowedIds.has(book.id) ? (
-                        <Link to="/student/my-books" className="details-link">
-                          You're reading this <i className="fa-solid fa-arrow-right" />
-                        </Link>
-                      ) : reservedIds.has(book.id) ? (
-                        <Link to="/student/reservations" className="details-link">
-                          Reserved · view hold <i className="fa-solid fa-arrow-right" />
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          className="details-link as-link"
-                          disabled={suspended}
-                          title={suspended ? 'Your account is suspended' : undefined}
-                          onClick={() => reserveBook(book.id)}
-                        >
-                          {book.available > 0 ? 'Reserve a copy' : 'Join the waitlist'}{' '}
-                          <i className="fa-solid fa-bookmark" />
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
+              {visible.map((book) => (
+                <BookCard
+                  key={book.id}
+                  book={book}
+                  index={books.indexOf(book)}
+                  borrowed={borrowedIds.has(book.id)}
+                  reserved={reservedIds.has(book.id)}
+                  suspended={suspended}
+                  onReserve={reserveBook}
+                />
+              ))}
             </div>
             {results.length === 0 && (
               <p className="empty-state">

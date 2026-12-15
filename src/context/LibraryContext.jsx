@@ -23,16 +23,28 @@ export function LibraryProvider({ children }) {
   const [snap, setSnap] = useState(null);
   const [session, setSession] = useState(() => api.currentSession());
   const [pending, setPending] = useState(0);
+  const [loadError, setLoadError] = useState(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   // First load goes through the API like everything else (and creates the
-  // first admin on a fresh browser).
+  // first admin on a fresh browser). If it fails, RequireRole shows the error
+  // with a button that calls `retryLoad`.
   useEffect(() => {
     let live = true;
-    api.loadAll().then((data) => live && setSnap(data));
+    api.loadAll().then(
+      (data) => {
+        if (!live) return;
+        setSnap(data);
+        setLoadError(null);
+      },
+      (error) => live && setLoadError(error),
+    );
     return () => {
       live = false;
     };
-  }, []);
+  }, [loadAttempt]);
+
+  const retryLoad = useCallback(() => setLoadAttempt((n) => n + 1), []);
 
   // Another tab changed the data or logged out: follow it.
   useEffect(() => {
@@ -56,8 +68,10 @@ export function LibraryProvider({ children }) {
       .finally(() => setPending((n) => n - 1));
   }, []);
 
-  const value = useMemo(() => {
-    const actions = {
+  // The actions never change, so a memoised child that receives one (BookCard,
+  // for example) isn't re-rendered because of it.
+  const actions = useMemo(
+    () => ({
       // auth
       register: (fields) => run(api.register(fields)),
       newCaptcha: () => api.newCaptcha(),
@@ -113,9 +127,14 @@ export function LibraryProvider({ children }) {
       resetPassword: (id, temp) => run(api.resetPassword(id, temp)),
       setMessageRead: (id, read) => run(api.setMessageRead(id, read)),
       deleteMessage: (id) => run(api.deleteMessage(id)),
-    };
+    }),
+    [run],
+  );
 
-    if (!snap) return { ready: false, session, pending, ...actions };
+  // Everything worked out from the data. Kept apart from `pending`, so the
+  // progress bar coming and going doesn't rebuild the book list.
+  const library = useMemo(() => {
+    if (!snap) return { ready: false, session };
 
     // Books as the pages see them: with the copies currently on the shelf.
     // Removed (archived) books drop out of `books` but still resolve by id, so
@@ -131,7 +150,6 @@ export function LibraryProvider({ children }) {
       ready: true,
       state: snap,
       session,
-      pending,
       me,
       // the signed-in person, under the name each area uses
       librarian: me,
@@ -148,9 +166,13 @@ export function LibraryProvider({ children }) {
       getBook: (id) => bookIndex.get(id),
       getStudent: (id) => studentIndex.get(id),
       getStaff: (id) => staffIndex.get(id),
-      ...actions,
     };
-  }, [snap, session, pending, run]);
+  }, [snap, session]);
+
+  const value = useMemo(
+    () => ({ ...library, ...actions, pending, loadError, retryLoad }),
+    [library, actions, pending, loadError, retryLoad],
+  );
 
   return (
     <LibraryContext.Provider value={value}>

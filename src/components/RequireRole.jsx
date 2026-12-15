@@ -9,14 +9,23 @@ const css = `
 // Only lets `role` through. Anyone else goes to the login page and is sent
 // back here after logging in.
 export default function RequireRole({ role, children }) {
-  const { ready, session, me } = useLibrary();
+  const { ready, session, me, loadError, retryLoad } = useLibrary();
   const location = useLocation();
 
   if (!ready) {
     return (
       <>
         <PageStyles css={css} />
-        <p className="boot">Loading BookVerse…</p>
+        {loadError ? (
+          <div className="boot" role="alert">
+            <p>The library data could not be loaded. {loadError.message}</p>
+            <button type="button" onClick={retryLoad}>
+              Try again
+            </button>
+          </div>
+        ) : (
+          <p className="boot">Loading BookVerse…</p>
+        )}
       </>
     );
   }

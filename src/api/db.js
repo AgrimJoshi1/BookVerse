@@ -140,6 +140,10 @@ export function init() {
     write('credentials', { [id]: await bcrypt.hash(FIRST_ADMIN.password, 10) });
     setItem('version', VERSION);
   })();
+  // a failed setup isn't remembered, so the next call can try again
+  ready.catch(() => {
+    ready = null;
+  });
   return ready;
 }
 

@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import ErrorBoundary from './components/ErrorBoundary';
 import ScrollManager from './components/ScrollManager';
 import PublicLayout from './layouts/PublicLayout';
 import StudentLayout from './layouts/StudentLayout';
@@ -56,89 +57,92 @@ const AdminSettings = lazy(() => import('./pages/admin/Settings'));
 const AdminProfile = lazy(() => import('./pages/admin/Profile'));
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <LibraryProvider>
       <ScrollManager />
       {/* Each page carries its own stylesheet, so nothing should paint before it has loaded. */}
-      <Suspense fallback={null}>
-        <Routes>
-          <Route element={<PublicLayout />}>
-            <Route index element={<Home />} />
-            <Route path="product" element={<Product />} />
-            <Route path="about" element={<About />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
+      <ErrorBoundary resetKey={pathname}>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route index element={<Home />} />
+              <Route path="product" element={<Product />} />
+              <Route path="about" element={<About />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
 
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
-          <Route path="forgot-password" element={<ForgotPassword />} />
-          <Route path="set-password" element={<SetPassword />} />
+            <Route path="login" element={<Login />} />
+            <Route path="register" element={<Register />} />
+            <Route path="forgot-password" element={<ForgotPassword />} />
+            <Route path="set-password" element={<SetPassword />} />
 
-          <Route
-            path="student"
-            element={
-              <RequireRole role="student">
-                <StudentLayout />
-              </RequireRole>
-            }
-          >
-            <Route index element={<Navigate to="dashboard" replace />} />
-            <Route path="dashboard" element={<StudentDashboard />} />
-            <Route path="browse-books" element={<BrowseBooks />} />
-            <Route path="books/:id" element={<StudentBookDetail />} />
-            <Route path="my-books" element={<MyBooks />} />
-            <Route path="fines" element={<StudentFines />} />
-            <Route path="reservations" element={<Reservations />} />
-            <Route path="profile" element={<StudentProfile />} />
-          </Route>
+            <Route
+              path="student"
+              element={
+                <RequireRole role="student">
+                  <StudentLayout />
+                </RequireRole>
+              }
+            >
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<StudentDashboard />} />
+              <Route path="browse-books" element={<BrowseBooks />} />
+              <Route path="books/:id" element={<StudentBookDetail />} />
+              <Route path="my-books" element={<MyBooks />} />
+              <Route path="fines" element={<StudentFines />} />
+              <Route path="reservations" element={<Reservations />} />
+              <Route path="profile" element={<StudentProfile />} />
+            </Route>
 
-          <Route
-            path="librarian"
-            element={
-              <RequireRole role="librarian">
-                <LibrarianLayout />
-              </RequireRole>
-            }
-          >
-            <Route index element={<Navigate to="dashboard" replace />} />
-            <Route path="dashboard" element={<LibrarianDashboard />} />
-            <Route path="students" element={<LibrarianStudents />} />
-            <Route path="students/:id" element={<StudentDetail />} />
-            <Route path="books" element={<LibrarianBooks />} />
-            <Route path="books/:id" element={<LibrarianBookDetail />} />
-            <Route path="issue-book" element={<IssueBook />} />
-            <Route path="return-book" element={<ReturnBook />} />
-            <Route path="transactions" element={<LibrarianTransactions />} />
-            <Route path="profile" element={<LibrarianProfile />} />
-          </Route>
+            <Route
+              path="librarian"
+              element={
+                <RequireRole role="librarian">
+                  <LibrarianLayout />
+                </RequireRole>
+              }
+            >
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<LibrarianDashboard />} />
+              <Route path="students" element={<LibrarianStudents />} />
+              <Route path="students/:id" element={<StudentDetail />} />
+              <Route path="books" element={<LibrarianBooks />} />
+              <Route path="books/:id" element={<LibrarianBookDetail />} />
+              <Route path="issue-book" element={<IssueBook />} />
+              <Route path="return-book" element={<ReturnBook />} />
+              <Route path="transactions" element={<LibrarianTransactions />} />
+              <Route path="profile" element={<LibrarianProfile />} />
+            </Route>
 
-          <Route
-            path="admin"
-            element={
-              <RequireRole role="admin">
-                <AdminLayout />
-              </RequireRole>
-            }
-          >
-            <Route index element={<Navigate to="dashboard" replace />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="books" element={<AdminBooks />} />
-            <Route path="add-book" element={<AddBook />} />
-            <Route path="books/:id/edit" element={<AddBook />} />
-            <Route path="members" element={<AdminMembers />} />
-            <Route path="members/:id" element={<MemberDetail />} />
-            <Route path="staff" element={<AdminStaff />} />
-            <Route path="transactions" element={<AdminTransactions />} />
-            <Route path="messages" element={<AdminMessages />} />
-            <Route path="fines" element={<AdminFines />} />
-            <Route path="reports" element={<AdminReports />} />
-            <Route path="settings" element={<AdminSettings />} />
-            <Route path="profile" element={<AdminProfile />} />
-          </Route>
-
-        </Routes>
-      </Suspense>
+            <Route
+              path="admin"
+              element={
+                <RequireRole role="admin">
+                  <AdminLayout />
+                </RequireRole>
+              }
+            >
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="books" element={<AdminBooks />} />
+              <Route path="add-book" element={<AddBook />} />
+              <Route path="books/:id/edit" element={<AddBook />} />
+              <Route path="members" element={<AdminMembers />} />
+              <Route path="members/:id" element={<MemberDetail />} />
+              <Route path="staff" element={<AdminStaff />} />
+              <Route path="transactions" element={<AdminTransactions />} />
+              <Route path="messages" element={<AdminMessages />} />
+              <Route path="fines" element={<AdminFines />} />
+              <Route path="reports" element={<AdminReports />} />
+              <Route path="settings" element={<AdminSettings />} />
+              <Route path="profile" element={<AdminProfile />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
     </LibraryProvider>
   );
 }
