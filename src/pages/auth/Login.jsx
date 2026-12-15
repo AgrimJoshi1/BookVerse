@@ -38,7 +38,7 @@ export default function Login() {
   // Arriving here means signing in again, so any old session ends.
   useEffect(() => {
     endSession();
-  }, []);
+  }, [endSession]);
 
   const selectRole = (nextRole) => {
     setRole(nextRole);

@@ -30,7 +30,7 @@ export default function Captcha({ value, onChange, onChallenge, error, refreshKe
 
   useEffect(() => {
     load();
-  }, [refreshKey]);
+  }, [load, refreshKey]);
 
   return (
     <div className="captcha">
