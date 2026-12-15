@@ -2,6 +2,8 @@
 
 Library management app (public site, student, librarian and admin areas) built with React, React Router and Vite. The "backend" is plain JavaScript on top of localStorage, with Promises.
 
+**Live:** https://bookverse-three-theta.vercel.app
+
 ## Run it
 
 ```bash
@@ -9,6 +11,8 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 npm run preview  # serve the production build
+npm test         # Jest + React Testing Library
+npm run lint     # ESLint
 ```
 
 **First login:** pick **Admin** on the login page and use `admin@bookverse.edu` / `Admin@123` (change it from Profile). The admin then adds books (or clicks **Add starter books** on Admin → Books for 33 real titles with covers), members and librarians. Students register themselves on the Register page and an admin approves them under Members.
@@ -41,6 +45,7 @@ src/components/       navbars, footers, burger menu, PageStyles, RequireRole, ad
 src/pages/<area>/     one component per page
 src/styles/           one stylesheet per page, plus student-common / librarian-common / admin
 src/utils/            csv export
+src/test/             Jest setup and test data (tests sit next to the file they test, as *.test.js/jsx)
 ```
 
 Each page's stylesheet is rendered through `<PageStyles>` so it only applies while that page is mounted. Several of the stylesheets redefine the same selectors (`.container`, `.navbar`, `body`), so they can't all be loaded at once.
@@ -67,7 +72,8 @@ There is no server. `src/api` plays that role:
 | `useState` | everywhere; e.g. the form in `pages/admin/AddBook.jsx` |
 | `useEffect` | `context/LibraryContext.jsx` (first load, follow other tabs), `hooks/useFetch.js` (request + abort on cleanup), `hooks/useDebouncedValue.js`, `components/admin/Modal.jsx` |
 | `useRef` | captcha id in `Login`/`Register`/`Contact`, the dialog element in `Modal`, focus moved to Shelf in `AddBook`, the in-flight `AbortController` in `OpenLibraryLookup` |
-| `useMemo` | the context value in `LibraryContext`, filter + sort + category counts in `pages/student/BrowseBooks.jsx`, known ISBNs in `AddBook` |
+| `React.memo` | `components/BookCard.jsx`: turning on a filter or the progress bar appearing doesn't re-render the cards that stayed the same |
+| `useMemo` | the actions, the derived data and the context value in `LibraryContext`, filter + sort + category counts in `pages/student/BrowseBooks.jsx`, known ISBNs in `AddBook` |
 | `useCallback` | `run` in `LibraryContext`, `Captcha` reload, the request functions handed to `useFetch` (so it refetches only when the query or ISBN changes) |
 | Custom hooks | `useLibrary` / `useStudent`, `useFetch`, `useDebouncedValue`, `usePaging`, `useMobileMenu` |
 | Nested and dynamic routing | `App.jsx`: `/student/*`, `/librarian/*`, `/admin/*` nested under their layouts; dynamic `books/:id`, `students/:id`, `members/:id`, `books/:id/edit`; lazy-loaded pages with `Suspense`; 404 catch-all; search kept in the URL with `useSearchParams` |
@@ -85,3 +91,15 @@ There is no server. `src/api` plays that role:
 
 **Demo:** log in as admin → Books → Add book → type `clean code` or an ISBN in *Find it on Open Library* → **Use this** → add a shelf → **Add book**. Then open that book's details page to see *From Open Library*. Switch DevTools → Network to *Offline* to show the error state and **Try again**.
 
+### Testing, code quality and deployment
+
+| Topic | Where |
+| --- | --- |
+| Unit tests | `api/engine.test.js` (who may borrow, fines, renewals, the hold queue, form validation, password rules), `api/openLibrary.test.js` (with a fake `fetch`) |
+| Hook and component tests | `hooks/useFetch.test.jsx`, and `OpenLibraryInfo`, `BookCard`, `RequireRole`, `ErrorBoundary` in `components/` |
+| Integration tests | `App.test.jsx`: the real router, context and API together (404, redirect to login, wrong captcha and password, log in and add a book) |
+| Error handling | `components/ErrorBoundary.jsx` around the routes; `RequireRole` shows a failed first load with **Try again**; `ApiError` messages per field |
+| Production optimisation | lazy-loaded pages (one chunk each) with `Suspense`, `React.memo`/`useMemo`/`useCallback`, lazy-loaded covers, WebP hero image |
+| Deployment | Vercel; `vercel.json` sends every path to `index.html` so refreshing `/admin/books` works |
+
+The tests run in jsdom, which has no canvas, so `App.test.jsx` replaces the captcha picture with a fixed answer.
