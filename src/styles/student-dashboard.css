@@ -13,7 +13,7 @@
             rgba(23, 17, 13, 0.35),
             #17110d 96%
         ),
-        url("/assets/hero.png");
+        url("/assets/hero.webp");
     background-size: cover;
     background-position: center top;
 }

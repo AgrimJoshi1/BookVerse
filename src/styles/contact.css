@@ -231,7 +231,7 @@ p {
             rgba(10, 6, 4, 0.72),
             rgba(10, 6, 4, 0.92)
         ),
-        url("/assets/hero.png");
+        url("/assets/hero.webp");
 
     background-size: cover;
     background-position: center;

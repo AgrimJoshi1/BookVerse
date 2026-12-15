@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 
+const REPO = 'https://github.com/AgrimJoshi1/BookVerse';
+
 function HomeFooter() {
   return (
     <footer className="site-footer">
@@ -11,14 +13,8 @@ function HomeFooter() {
           </Link>
           <p>A calm, modern home for the work behind every library.</p>
           <div className="social-links">
-            <a href="#home" aria-label="LinkedIn">
-              <i className="fa-brands fa-linkedin-in" />
-            </a>
-            <a href="#home" aria-label="Instagram">
-              <i className="fa-brands fa-instagram" />
-            </a>
-            <a href="#home" aria-label="X">
-              <i className="fa-brands fa-x-twitter" />
+            <a href={REPO} target="_blank" rel="noreferrer" aria-label="BookVerse on GitHub">
+              <i className="fa-brands fa-github" />
             </a>
           </div>
         </div>
@@ -60,14 +56,8 @@ function InnerFooter() {
             A simpler and more organized way to manage books, members, borrowing, and returns.
           </p>
           <div className="social-links">
-            <a href="#">
+            <a href={REPO} target="_blank" rel="noreferrer" aria-label="BookVerse on GitHub">
               <i className="fa-brands fa-github" />
-            </a>
-            <a href="#">
-              <i className="fa-brands fa-linkedin-in" />
-            </a>
-            <a href="#">
-              <i className="fa-brands fa-instagram" />
             </a>
           </div>
         </div>
@@ -84,7 +74,6 @@ function InnerFooter() {
         </div>
         <div>
           <h3>Support</h3>
-          <a href="#">Help Center</a>
           <Link to="/contact">Contact Us</Link>
         </div>
       </div>
