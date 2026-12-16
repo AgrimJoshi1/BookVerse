@@ -100,7 +100,7 @@ export default function Reports() {
     );
 
   const csvButton = (onClick, label) => (
-    <button type="button" className="ad-link" onClick={onClick} aria-label={`Export ${label} as CSV`}>
+    <button type="button" className="adm-link" onClick={onClick} aria-label={`Export ${label} as CSV`}>
       Export CSV
     </button>
   );
@@ -109,7 +109,7 @@ export default function Reports() {
     <>
       <title>Reports | BookVerse Admin</title>
       <meta name="description" content="Monthly lending reports for BookVerse." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader title="Reports" meta={<>For {monthName}, up to today</>} />
 
         <section className="figures" aria-label={`${monthName} totals`}>
@@ -121,8 +121,8 @@ export default function Reports() {
           ))}
         </section>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>Books issued per month</h2>
             {csvButton(exportMonths, 'loans per month')}
           </div>
@@ -137,9 +137,9 @@ export default function Reports() {
           </div>
         </section>
 
-        <div className="ad-cols ad-section">
+        <div className="adm-cols adm-section">
           <section>
-            <div className="ad-section-head">
+            <div className="adm-section-head">
               <h2>Most borrowed titles</h2>
               {csvButton(exportTitles, 'top titles')}
             </div>
@@ -166,7 +166,7 @@ export default function Reports() {
           </section>
 
           <section>
-            <div className="ad-section-head">
+            <div className="adm-section-head">
               <h2>Most active members</h2>
               {csvButton(exportMembers, 'most active members')}
             </div>
@@ -177,7 +177,7 @@ export default function Reports() {
                   label: 'Member',
                   title: true,
                   render: (r) => (
-                    <Link to={`/admin/members/${r.member.id}`} className="ad-link">
+                    <Link to={`/admin/members/${r.member.id}`} className="adm-link">
                       {r.member.name}
                     </Link>
                   ),
@@ -191,8 +191,8 @@ export default function Reports() {
           </section>
         </div>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>Share of issues by category</h2>
             <span className="muted">{plural(thisMonth.length, 'issue')} in {monthName}</span>
           </div>
@@ -212,8 +212,8 @@ export default function Reports() {
           </div>
         </section>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>Past due today</h2>
             {csvButton(exportPastDue, 'past due loans')}
           </div>
@@ -224,7 +224,7 @@ export default function Reports() {
                 label: 'Member',
                 title: true,
                 render: (l) => (
-                  <Link to={`/admin/members/${l.studentId}`} className="ad-link">
+                  <Link to={`/admin/members/${l.studentId}`} className="adm-link">
                     {getStudent(l.studentId).name}
                   </Link>
                 ),

@@ -43,7 +43,7 @@ function DepartmentList({ title, hint, names, onChange }) {
       </ul>
       <div className="chip-add">
         <input
-          className="ad-input"
+          className="adm-input"
           placeholder="Add a department"
           aria-label={`Add a ${title.toLowerCase()}`}
           value={text}
@@ -133,7 +133,7 @@ export default function Settings() {
     <>
       <title>Settings | BookVerse Admin</title>
       <meta name="description" content="Borrowing rules and library details." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader title="Settings" meta="Rules apply to every student and librarian as soon as you save." />
 
         {saved && (
@@ -142,7 +142,7 @@ export default function Settings() {
           </Notice>
         )}
 
-        <form className="ad-form" onSubmit={save} noValidate>
+        <form className="adm-form" onSubmit={save} noValidate>
           <h2 className="form-group-title">Borrowing rules</h2>
           <div className="form-grid">
             {rule(

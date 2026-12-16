@@ -110,7 +110,7 @@ export default function Messages() {
     <>
       <title>Inbox | BookVerse Admin</title>
       <meta name="description" content="Messages sent from the contact form." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Inbox"
           meta={
@@ -123,21 +123,21 @@ export default function Messages() {
 
         {notice && <Notice onClose={() => setNotice('')}>{notice}</Notice>}
 
-        <div className="ad-toolbar">
+        <div className="adm-toolbar">
           <input
             type="search"
-            className="ad-input"
+            className="adm-input"
             placeholder="Search name, email or text"
             aria-label="Search messages"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className="ad-tabs">
+          <div className="adm-tabs">
             {filters.map(([value, label, count]) => (
               <button
                 type="button"
                 key={value}
-                className={`ad-tab${filter === value ? ' on' : ''}`}
+                className={`adm-tab${filter === value ? ' on' : ''}`}
                 onClick={() => setFilter(value)}
               >
                 {label}
@@ -201,7 +201,7 @@ export default function Messages() {
           </p>
           <p className="message-text">{opened.message}</p>
           {opened.kind === 'reset' && (
-            <div className="ad-preview">
+            <div className="adm-preview">
               {account ? (
                 <>
                   <strong>{account.name}</strong> · {account.id} · {opened.role}

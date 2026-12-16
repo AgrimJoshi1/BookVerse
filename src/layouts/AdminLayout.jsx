@@ -32,20 +32,20 @@ export default function AdminLayout() {
     <div className="admin-shell">
       <PageStyles css={css} />
 
-      <header className={`ad-bar${menu.open ? ' open' : ''}`}>
-        <div className="ad-wrap ad-bar-inner">
-          <Link to="/admin/dashboard" className="ad-brand">
+      <header className={`adm-bar${menu.open ? ' open' : ''}`}>
+        <div className="adm-wrap adm-bar-inner">
+          <Link to="/admin/dashboard" className="adm-brand">
             <strong>BookVerse</strong>
-            <span className="ad-tag">ADMIN</span>
+            <span className="adm-tag">ADMIN</span>
           </Link>
 
-          <div className="ad-collapse">
-            <nav className="ad-nav" aria-label="Admin">
+          <div className="adm-collapse">
+            <nav className="adm-nav" aria-label="Admin">
               {links.map(({ to, label, alsoActiveOn }) => (
                 <NavLink key={to} to={to} className={isActive(to, alsoActiveOn) ? 'active' : ''}>
                   {label}
                   {to === '/admin/messages' && unreadMessages > 0 && (
-                    <span className="ad-badge" aria-label={`${unreadMessages} unread`}>
+                    <span className="adm-badge" aria-label={`${unreadMessages} unread`}>
                       {unreadMessages}
                     </span>
                   )}
@@ -53,12 +53,12 @@ export default function AdminLayout() {
               ))}
             </nav>
 
-            <div className="ad-user">
-              <Link to="/admin/profile" className="ad-user-link">
-                <span className="ad-initials">{initials(admin.name)}</span>
+            <div className="adm-user">
+              <Link to="/admin/profile" className="adm-user-link">
+                <span className="adm-initials">{initials(admin.name)}</span>
                 <span>{admin.name.split(' ')[0]}</span>
               </Link>
-              <Link to="/login" className="ad-signout">
+              <Link to="/login" className="adm-signout">
                 Sign out
               </Link>
             </div>
@@ -70,8 +70,8 @@ export default function AdminLayout() {
 
       <Outlet />
 
-      <footer className="ad-foot">
-        <div className="ad-wrap ad-foot-inner">
+      <footer className="adm-foot">
+        <div className="adm-wrap adm-foot-inner">
           <span>{settings.library.name}</span>
           <span>
             {settings.library.hours} · {settings.library.phone}

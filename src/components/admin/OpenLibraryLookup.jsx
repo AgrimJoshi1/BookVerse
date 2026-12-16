@@ -66,7 +66,7 @@ export default function OpenLibraryLookup({ knownIsbns, onPick }) {
       <input
         id="ol-query"
         type="search"
-        className="ad-input"
+        className="adm-input"
         placeholder="e.g. Clean Code, or 9780132350884"
         autoComplete="off"
         value={query}
@@ -91,7 +91,7 @@ export default function OpenLibraryLookup({ knownIsbns, onPick }) {
       </div>
 
       {status === 'error' && (
-        <div className="ad-notice bad" role="alert">
+        <div className="adm-notice bad" role="alert">
           <p>{error.message}</p>
           <button type="button" onClick={retry}>
             Try again

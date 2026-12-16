@@ -61,7 +61,7 @@ export default function Staff() {
           </>
         ) : (
           <select
-            className="ad-select role-select"
+            className="adm-select role-select"
             aria-label={`Role for ${m.name}`}
             value={m.role}
             onChange={(event) => {
@@ -157,7 +157,7 @@ export default function Staff() {
     <>
       <title>Staff | BookVerse Admin</title>
       <meta name="description" content="Manage library staff accounts and roles." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Staff"
           meta={
@@ -173,21 +173,21 @@ export default function Staff() {
 
         {notice && <Notice onClose={() => setNotice('')}>{notice}</Notice>}
 
-        <div className="ad-toolbar">
+        <div className="adm-toolbar">
           <input
             type="search"
-            className="ad-input"
+            className="adm-input"
             placeholder="Search name, ID or department"
             aria-label="Search staff"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className="ad-tabs">
+          <div className="adm-tabs">
             {[['all', 'All'], ...ROLES.map(([value, label]) => [value, `${label}s`])].map(([value, label]) => (
               <button
                 type="button"
                 key={value}
-                className={`ad-tab${role === value ? ' on' : ''}`}
+                className={`adm-tab${role === value ? ' on' : ''}`}
                 onClick={() => setRole(value)}
               >
                 {label}

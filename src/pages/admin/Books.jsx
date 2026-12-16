@@ -113,7 +113,7 @@ export default function Books() {
     <>
       <title>Books | BookVerse Admin</title>
       <meta name="description" content="Manage the BookVerse catalog." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Books"
           meta={
@@ -133,17 +133,17 @@ export default function Books() {
 
         {notice && <Notice onClose={() => setNotice('')}>{notice}</Notice>}
 
-        <div className="ad-toolbar">
+        <div className="adm-toolbar">
           <input
             type="search"
-            className="ad-input"
+            className="adm-input"
             placeholder="Search title, author or ISBN"
             aria-label="Search books"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
           <select
-            className="ad-select"
+            className="adm-select"
             aria-label="Category"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
@@ -155,12 +155,12 @@ export default function Books() {
               </option>
             ))}
           </select>
-          <div className="ad-tabs">
+          <div className="adm-tabs">
             {AVAILABILITY.map(([value, label]) => (
               <button
                 type="button"
                 key={value}
-                className={`ad-tab${availability === value ? ' on' : ''}`}
+                className={`adm-tab${availability === value ? ' on' : ''}`}
                 onClick={() => setAvailability(value)}
               >
                 {label}

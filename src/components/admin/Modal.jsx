@@ -15,8 +15,8 @@ export default function Modal({ title, onCancel, onSubmit, children, footer }) {
   return (
     <dialog
       ref={ref}
-      className="ad-dialog"
-      aria-labelledby="ad-dialog-title"
+      className="adm-dialog"
+      aria-labelledby="adm-dialog-title"
       onCancel={(event) => {
         event.preventDefault();
         onCancel();
@@ -24,11 +24,11 @@ export default function Modal({ title, onCancel, onSubmit, children, footer }) {
       onClick={(event) => event.target === ref.current && onCancel()}
     >
       <Shell onSubmit={onSubmit} noValidate>
-        <div className="ad-dialog-body">
-          <h2 id="ad-dialog-title">{title}</h2>
+        <div className="adm-dialog-body">
+          <h2 id="adm-dialog-title">{title}</h2>
           {children}
         </div>
-        <div className="ad-dialog-foot">{footer}</div>
+        <div className="adm-dialog-foot">{footer}</div>
       </Shell>
     </dialog>
   );

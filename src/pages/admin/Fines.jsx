@@ -55,7 +55,7 @@ export default function Fines() {
       title: true,
       render: (f) => (
         <>
-          <Link to={`/admin/members/${f.studentId}`} className="ad-link">
+          <Link to={`/admin/members/${f.studentId}`} className="adm-link">
             {getStudent(f.studentId).name}
           </Link>
           <small className="mono">{f.studentId}</small>
@@ -140,7 +140,7 @@ export default function Fines() {
     <>
       <title>Fines | BookVerse Admin</title>
       <meta name="description" content="Track, collect and waive library fines." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Fines"
           meta={
@@ -166,21 +166,21 @@ export default function Fines() {
           ))}
         </section>
 
-        <div className="ad-toolbar ad-section">
+        <div className="adm-toolbar adm-section">
           <input
             type="search"
-            className="ad-input"
+            className="adm-input"
             placeholder="Search member, ID or book"
             aria-label="Search fines"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className="ad-tabs">
+          <div className="adm-tabs">
             {FILTERS.map(([value, label]) => (
               <button
                 type="button"
                 key={value}
-                className={`ad-tab${filter === value ? ' on' : ''}`}
+                className={`adm-tab${filter === value ? ' on' : ''}`}
                 onClick={() => setParams(value === 'all' ? {} : { status: value })}
               >
                 {label}

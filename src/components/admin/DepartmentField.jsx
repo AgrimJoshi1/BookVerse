@@ -5,7 +5,7 @@ export default function DepartmentField({ id, label = 'Department', options, val
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <DepartmentSelect id={id} inputClass="ad-select" options={options} value={value} onChange={onChange} />
+      <DepartmentSelect id={id} inputClass="adm-select" options={options} value={value} onChange={onChange} />
       {error && (
         <p className="field-error" role="alert">
           {error}

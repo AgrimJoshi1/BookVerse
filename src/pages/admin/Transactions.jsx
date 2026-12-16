@@ -119,7 +119,7 @@ export default function Transactions() {
     <>
       <title>Transactions | BookVerse Admin</title>
       <meta name="description" content="Every issue and return across the library." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Transactions"
           meta={
@@ -136,21 +136,21 @@ export default function Transactions() {
 
         {notice && <Notice onClose={() => setNotice('')}>{notice}</Notice>}
 
-        <div className="ad-toolbar">
+        <div className="adm-toolbar">
           <input
             type="search"
-            className="ad-input"
+            className="adm-input"
             placeholder="Search member, ID or book"
             aria-label="Search transactions"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className="ad-tabs">
+          <div className="adm-tabs">
             {FILTERS.map(([value, label]) => (
               <button
                 type="button"
                 key={value}
-                className={`ad-tab${filter === value ? ' on' : ''}`}
+                className={`adm-tab${filter === value ? ' on' : ''}`}
                 onClick={() => setParams(value === 'all' ? {} : { status: value })}
               >
                 {label}

@@ -53,7 +53,7 @@ export default function Profile() {
     <>
       <title>Profile | BookVerse Admin</title>
       <meta name="description" content="Your administrator account." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title={admin.name}
           meta={
@@ -62,7 +62,7 @@ export default function Profile() {
             </>
           }
         >
-          <span className="ad-initials" aria-hidden="true">
+          <span className="adm-initials" aria-hidden="true">
             {initials(admin.name)}
           </span>
         </PageHeader>
@@ -73,10 +73,10 @@ export default function Profile() {
           </Notice>
         )}
 
-        <div className="ad-cols">
+        <div className="adm-cols">
           <div>
             <section>
-              <div className="ad-section-head">
+              <div className="adm-section-head">
                 <h2>Your details</h2>
                 {!editing && (
                   <button
@@ -90,7 +90,7 @@ export default function Profile() {
               </div>
 
               {editing ? (
-                <form className="ad-form" onSubmit={save} noValidate>
+                <form className="adm-form" onSubmit={save} noValidate>
                   <div className="form-grid">
                     {edit('name', 'Full name')}
                     {edit('email', 'Email', 'email')}
@@ -123,8 +123,8 @@ export default function Profile() {
               )}
             </section>
 
-            <form className="ad-form ad-section" onSubmit={updatePassword} noValidate>
-              <div className="ad-section-head">
+            <form className="adm-form adm-section" onSubmit={updatePassword} noValidate>
+              <div className="adm-section-head">
                 <h2>Password</h2>
               </div>
               <div className="form-grid">
@@ -168,7 +168,7 @@ export default function Profile() {
           </div>
 
           <aside>
-            <div className="ad-section-head">
+            <div className="adm-section-head">
               <h2>Your recent activity</h2>
             </div>
             {mine.length === 0 ? (

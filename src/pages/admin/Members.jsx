@@ -207,7 +207,7 @@ export default function Members() {
     <>
       <title>Members | BookVerse Admin</title>
       <meta name="description" content="Manage library members." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Members"
           meta={
@@ -227,17 +227,17 @@ export default function Members() {
 
         {notice && <Notice onClose={() => setNotice('')}>{notice}</Notice>}
 
-        <div className="ad-toolbar">
+        <div className="adm-toolbar">
           <input
             type="search"
-            className="ad-input"
+            className="adm-input"
             placeholder="Search name, ID or email"
             aria-label="Search members"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
           <select
-            className="ad-select"
+            className="adm-select"
             aria-label="Filter by department"
             value={department}
             onChange={(event) => setDepartment(event.target.value)}
@@ -249,12 +249,12 @@ export default function Members() {
               </option>
             ))}
           </select>
-          <div className="ad-tabs">
+          <div className="adm-tabs">
             {filters.map(([value, label, count]) => (
               <button
                 type="button"
                 key={value}
-                className={`ad-tab${filter === value ? ' on' : ''}`}
+                className={`adm-tab${filter === value ? ' on' : ''}`}
                 onClick={() => setFilter(value)}
               >
                 {label}

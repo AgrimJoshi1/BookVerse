@@ -29,9 +29,9 @@ export default function MemberDetail() {
   const member = getStudent(id);
   if (!member) {
     return (
-      <main className="ad-main">
+      <main className="adm-main">
         <title>Member not found | BookVerse Admin</title>
-        <div className="ad-empty">
+        <div className="adm-empty">
           <h2>Member not found</h2>
           <p>There is no member with the ID “{id}”.</p>
           <Link to="/admin/members" className="btn">
@@ -157,7 +157,7 @@ export default function MemberDetail() {
     <>
       <title>{member.name} | BookVerse Admin</title>
       <meta name="description" content="Member record." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title={member.name}
           meta={
@@ -193,8 +193,8 @@ export default function MemberDetail() {
           ))}
         </section>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>Current loans</h2>
           </div>
           <LedgerTable
@@ -205,8 +205,8 @@ export default function MemberDetail() {
           />
         </section>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>Fines</h2>
           </div>
           <LedgerTable
@@ -217,8 +217,8 @@ export default function MemberDetail() {
           />
         </section>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>Details</h2>
           </div>
           <dl className="dl">
@@ -233,8 +233,8 @@ export default function MemberDetail() {
           </dl>
         </section>
 
-        <section className="ad-section">
-          <div className="ad-section-head">
+        <section className="adm-section">
+          <div className="adm-section-head">
             <h2>History</h2>
             <span className="muted">{history.length} returned</span>
           </div>

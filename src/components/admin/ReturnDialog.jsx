@@ -38,7 +38,7 @@ export default function ReturnDialog({ loan, onClose }) {
         error={valid ? '' : `Pick a date on or after ${loan.issuedOn}.`}
       />
       {valid && (
-        <p className="ad-preview">
+        <p className="adm-preview">
           {late.days === 0
             ? 'On time, so no fine.'
             : late.fine > 0

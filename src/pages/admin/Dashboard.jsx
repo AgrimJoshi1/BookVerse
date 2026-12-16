@@ -53,7 +53,7 @@ export default function Dashboard() {
     <>
       <title>Dashboard | BookVerse Admin</title>
       <meta name="description" content="Library-wide overview for BookVerse administrators." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title="Dashboard"
           meta={
@@ -80,9 +80,9 @@ export default function Dashboard() {
           ))}
         </section>
 
-        <div className="ad-cols ad-section">
+        <div className="adm-cols adm-section">
           <section aria-labelledby="log-title">
-            <div className="ad-section-head">
+            <div className="adm-section-head">
               <h2 id="log-title">Activity log</h2>
               <span className="muted">{plural(activity.length, 'entry', 'entries')}</span>
             </div>
@@ -104,7 +104,7 @@ export default function Dashboard() {
             </ul>
             {activity.length > SHOWN && (
               <p className="log-more">
-                <button type="button" className="ad-link" onClick={() => setShowAll(!showAll)}>
+                <button type="button" className="adm-link" onClick={() => setShowAll(!showAll)}>
                   {showAll ? 'Show fewer' : `Show all ${activity.length}`}
                 </button>
               </p>
@@ -112,7 +112,7 @@ export default function Dashboard() {
           </section>
 
           <aside>
-            <div className="ad-section-head">
+            <div className="adm-section-head">
               <h2>Needs attention</h2>
             </div>
 
@@ -146,7 +146,7 @@ export default function Dashboard() {
                   {overdue.slice(0, 5).map((loan) => (
                     <li key={loan.id}>
                       <div>
-                        <Link to={`/admin/members/${loan.studentId}`} className="ad-link">
+                        <Link to={`/admin/members/${loan.studentId}`} className="adm-link">
                           {getStudent(loan.studentId).name}
                         </Link>
                         <small>
@@ -167,7 +167,7 @@ export default function Dashboard() {
               )}
               {overdue.length > 5 && (
                 <p className="log-more">
-                  <Link to="/admin/transactions?status=overdue" className="ad-link">
+                  <Link to="/admin/transactions?status=overdue" className="adm-link">
                     All {overdue.length} overdue loans
                   </Link>
                 </p>
@@ -202,7 +202,7 @@ export default function Dashboard() {
                 ) : (
                   <>
                     {plural(unreadMessages, 'message')} from the contact form.{' '}
-                    <Link to="/admin/messages" className="ad-link">
+                    <Link to="/admin/messages" className="adm-link">
                       Open inbox
                     </Link>
                   </>
@@ -214,13 +214,13 @@ export default function Dashboard() {
               <h3>Unpaid fines</h3>
               <p className="attn-empty">
                 <span className="mono">{rupees(total('due'))}</span> across {plural(unpaid.length, 'fine')}.{' '}
-                <Link to="/admin/fines?status=due" className="ad-link">
+                <Link to="/admin/fines?status=due" className="adm-link">
                   Review
                 </Link>
               </p>
             </div>
 
-            <div className="ad-section-head shortcuts">
+            <div className="adm-section-head shortcuts">
               <h2>Shortcuts</h2>
             </div>
             <ul className="quick">

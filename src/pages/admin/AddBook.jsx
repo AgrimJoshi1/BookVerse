@@ -37,9 +37,9 @@ export default function AddBook() {
 
   if (id && (!existing || existing.archived)) {
     return (
-      <main className="ad-main">
+      <main className="adm-main">
         <title>Book not found | BookVerse Admin</title>
-        <div className="ad-empty">
+        <div className="adm-empty">
           <h2>Book not found</h2>
           <p>There is no book in the catalog with the id “{id}”.</p>
           <Link to="/admin/books" className="btn">
@@ -99,7 +99,7 @@ export default function AddBook() {
     <>
       <title>{existing ? 'Edit book' : 'Add book'} | BookVerse Admin</title>
       <meta name="description" content="Add or edit a book in the BookVerse catalog." />
-      <main className="ad-main">
+      <main className="adm-main">
         <PageHeader
           title={existing ? 'Edit book' : 'Add book'}
           meta={
@@ -117,7 +117,7 @@ export default function AddBook() {
 
         {!existing && <OpenLibraryLookup knownIsbns={knownIsbns} onPick={fillFrom} />}
 
-        <form className="ad-form" onSubmit={submit} noValidate>
+        <form className="adm-form" onSubmit={submit} noValidate>
           {!existing && <h2 className="form-group-title">Book details</h2>}
           <div className="form-grid">
             <Field {...props('title', 'Title')} className="wide" />

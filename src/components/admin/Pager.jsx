@@ -15,7 +15,7 @@ export default function Pager({ page, pageCount, onPage, size, total }) {
   const to = Math.min(total, page * size);
 
   return (
-    <nav className="ad-pager" aria-label="Pages">
+    <nav className="adm-pager" aria-label="Pages">
       <button type="button" disabled={page === 1} onClick={() => onPage(page - 1)} aria-label="Previous page">
         ←
       </button>
