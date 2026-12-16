@@ -12,7 +12,6 @@ import {
   formatDate,
   loanStatus,
   memberLine,
-  pad,
   rupees,
   studentSummary,
   useLibrary,
@@ -147,10 +146,10 @@ export default function MemberDetail() {
   ];
 
   const figures = [
-    ['Active loans', pad(summary.active)],
-    ['Overdue', pad(summary.overdue)],
+    ['Active loans', summary.active],
+    ['Overdue', summary.overdue],
     ['Fines due', rupees(summary.finesDue)],
-    ['Loans to date', pad(summary.totalLoans)],
+    ['Loans to date', summary.totalLoans],
   ];
 
   return (

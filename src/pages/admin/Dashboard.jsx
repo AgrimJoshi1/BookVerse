@@ -7,7 +7,6 @@ import {
   formatDate,
   loanStatus,
   monthDay,
-  pad,
   plural,
   rupees,
   useLibrary,
@@ -32,12 +31,12 @@ export default function Dashboard() {
   );
 
   const figures = [
-    { label: 'Titles', value: pad(books.length) },
+    { label: 'Titles', value: books.length },
     { label: 'Copies owned', value: copies },
     { label: 'Members', value: students.length },
     { label: 'Active staff', value: staff.filter((m) => m.status === 'active').length },
-    { label: 'On loan now', value: pad(state.loans.length) },
-    { label: 'Overdue', value: pad(overdue.length), bad: overdue.length > 0 },
+    { label: 'On loan now', value: state.loans.length },
+    { label: 'Overdue', value: overdue.length, bad: overdue.length > 0 },
     { label: 'Fines collected', value: rupees(total('paid')) },
     {
       label: 'Fines outstanding',
@@ -86,6 +85,12 @@ export default function Dashboard() {
               <h2 id="log-title">Activity log</h2>
               <span className="muted">{plural(activity.length, 'entry', 'entries')}</span>
             </div>
+            {activity.length === 0 && (
+              <div className="log-empty">
+                <strong>No activity yet</strong>
+                <span>Loans, returns, sign-ups and fines will be listed here as they happen.</span>
+              </div>
+            )}
             <ul className="log">
               {entries.map((entry) => {
                 const { month, day } = monthDay(entry.on);
@@ -111,13 +116,15 @@ export default function Dashboard() {
             )}
           </section>
 
-          <aside>
+          <aside className="attn-panel">
             <div className="adm-section-head">
               <h2>Needs attention</h2>
             </div>
 
             <div className="attn-group">
-              <h3>Waiting for approval ({pendingMembers.length})</h3>
+              <h3>
+                Waiting for approval <Count n={pendingMembers.length} />
+              </h3>
               {pendingMembers.length === 0 ? (
                 <p className="muted attn-empty">No sign-ups are waiting.</p>
               ) : (
@@ -138,7 +145,9 @@ export default function Dashboard() {
             </div>
 
             <div className="attn-group">
-              <h3>Overdue loans ({overdue.length})</h3>
+              <h3>
+                Overdue loans <Count n={overdue.length} />
+              </h3>
               {overdue.length === 0 ? (
                 <p className="muted attn-empty">Nothing is overdue.</p>
               ) : (
@@ -175,7 +184,9 @@ export default function Dashboard() {
             </div>
 
             <div className="attn-group">
-              <h3>Holds expiring ({expiring.length})</h3>
+              <h3>
+                Holds expiring <Count n={expiring.length} />
+              </h3>
               {expiring.length === 0 ? (
                 <p className="muted attn-empty">No holds are about to lapse.</p>
               ) : (
@@ -195,7 +206,9 @@ export default function Dashboard() {
             </div>
 
             <div className="attn-group">
-              <h3>Unread messages ({unreadMessages})</h3>
+              <h3>
+                Unread messages <Count n={unreadMessages} />
+              </h3>
               <p className="attn-empty">
                 {unreadMessages === 0 ? (
                   <span className="muted">Your inbox is clear.</span>
@@ -211,7 +224,9 @@ export default function Dashboard() {
             </div>
 
             <div className="attn-group">
-              <h3>Unpaid fines</h3>
+              <h3>
+                Unpaid fines <Count n={unpaid.length} />
+              </h3>
               <p className="attn-empty">
                 <span className="mono">{rupees(total('due'))}</span> across {plural(unpaid.length, 'fine')}.{' '}
                 <Link to="/admin/fines?status=due" className="adm-link">
@@ -242,4 +257,10 @@ export default function Dashboard() {
       </main>
     </>
   );
+}
+
+// A small pill after each "Needs attention" heading; it turns amber when the
+// group has something waiting.
+function Count({ n }) {
+  return <span className={`attn-count${n > 0 ? ' hot' : ''}`}>{n}</span>;
 }
